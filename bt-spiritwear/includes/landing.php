@@ -98,14 +98,16 @@ function btsw_handle_post() {
             "Reply-To: {$name} <{$email}>",
         );
 
-        wp_mail($LEAD_EMAIL, "Spirit Wear Store Lead — {$school}", $body, $headers);
+        if (!wp_mail($LEAD_EMAIL, "Spirit Wear Store Lead — {$school}", $body, $headers)) {
+            btsw_save_unsent_lead($body);
+        }
     };
 
     /**
      * Send the redirect and CLOSE the connection before touching the mail
      * server. wp_mail() blocks for the whole SMTP handshake (2–4s), and the
      * visitor should never wait on that. The mail still sends in this same
-     * request — no cron dependency, so a lead can't be lost.
+     * request, with no cron dependency. A failed send is saved (leads.php).
      */
     wp_safe_redirect($thanks_url);                 // sets the Location header
 

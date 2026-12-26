@@ -3,13 +3,13 @@
 Plugin Name: BT Spirit Wear
 Plugin URI: https://boomerts.com
 Description: Boomer T's spirit wear store landing page and lead form. Provides the [bt_spiritwear] shortcode used on /spiritwear/ and emails each lead to orders@boomerts.com.
-Version: 1.0.1
+Version: 1.0.2
 Author: Duck and Rabbit Co.
 */
 
 if (!defined('ABSPATH')) exit;
 
-define('BTSW_VERSION', '1.0.1');
+define('BTSW_VERSION', '1.0.2');
 define('BTSW_DIR', plugin_dir_path(__FILE__));
 define('BTSW_FILE', __FILE__);
 
@@ -18,6 +18,7 @@ function btsw_lead_email() {
     return apply_filters('btsw_lead_email', 'orders@boomerts.com');
 }
 
+require_once BTSW_DIR . 'includes/leads.php';
 require_once BTSW_DIR . 'includes/landing.php';
 require_once BTSW_DIR . 'includes/bt-admin.php';
 require_once BTSW_DIR . 'includes/admin.php';
