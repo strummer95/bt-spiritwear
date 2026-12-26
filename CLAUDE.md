@@ -5,7 +5,7 @@ boomerts.com/spiritwear/. Leads email to orders@boomerts.com (`btsw_lead_email()
 filterable). Success redirects to `?sw=thanks#get-started`, which is the Meta custom
 conversion. The Meta Pixel itself is a separate snippet, not in this plugin.
 
-- Current version: **1.0.0**. Constant `BTSW_VERSION`, function prefix `btsw_`.
+- Current version: **1.0.2**. Constant `BTSW_VERSION`, function prefix `btsw_`.
 - Repo: `strummer95/bt-spiritwear`
 
 ## History

@@ -37,6 +37,8 @@ function btsw_admin_page() {
     echo '</td></tr>';
     echo '</tbody></table>';
 
+    btsw_unsent_panel();
+
     echo '<div style="margin-top:28px">';
     bt_admin_updates_panel(array(
         'slug'     => 'bt-spiritwear',
